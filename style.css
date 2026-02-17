@@ -1,3 +1,4 @@
+/* Reset and Base Styles */
 * {
     margin: 0;
     padding: 0;
@@ -10,8 +11,7 @@ body {
     color: #333;
     line-height: 1.6;
 }
-
-
+/* Header */
 header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
@@ -29,23 +29,20 @@ header p {
     font-size: 1.1rem;
     opacity: 0.9;
 }
-
-
+/* Main Container */
 main {
     max-width: 1200px;
     margin: 2rem auto;
     padding: 0 1rem;
 }
-
-
+/* Recipe Container */
 #recipe-container {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
     justify-content: center;
 }
-
-
+/* Recipe Card */
 .recipe-card {
     background: white;
     border-radius: 12px;
@@ -54,12 +51,10 @@ main {
     width: 300px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .recipe-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 15px rgba(0,0,0,0.2);
 }
-
 .recipe-card h3 {
     color: #667eea;
     font-size: 1.5rem;
@@ -78,8 +73,6 @@ main {
     color: #555;
     line-height: 1.5;
 }
-
-/* Difficulty Badges */
 .difficulty {
     padding: 0.25rem 0.75rem;
     border-radius: 20px;
@@ -101,12 +94,27 @@ main {
     background-color: #f8d7da;
     color: #721c24;
 }
+/* ============================= */
+/* Controls Section */
+/* ============================= */
+
 .controls {
     background: white;
-    padding: 2rem;
     border-radius: 12px;
+    padding: 2rem;
     margin-bottom: 2rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.filter-group,
+.sort-group {
+    margin-bottom: 1.5rem;
+}
+
+.controls h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    color: #333;
 }
 
 .button-group {
@@ -115,6 +123,7 @@ main {
     gap: 0.75rem;
 }
 
+/* Buttons */
 .filter-btn,
 .sort-btn {
     padding: 0.6rem 1.2rem;
@@ -123,7 +132,14 @@ main {
     color: #667eea;
     border-radius: 8px;
     cursor: pointer;
-    transition: 0.3s ease;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.sort-btn:hover {
+    background: #f0f2ff;
+    transform: translateY(-2px);
 }
 
 .filter-btn.active,
@@ -131,35 +147,15 @@ main {
     background: #667eea;
     color: white;
 }
-.ingredients-container,
-.steps-container {
-    display: none;
-    margin-top: 1rem;
-    padding: 1rem;
-    background: #f8f9fa;
-    border-radius: 8px;
-}
 
-.ingredients-container.visible,
-.steps-container.visible {
-    display: block;
-}
+/* Mobile */
+@media (max-width: 768px) {
+    .button-group {
+        flex-direction: column;
+    }
 
-.card-actions {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 1rem;
-}
-.recipe-card {
-    position: relative;
-}
-
-.favorite-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: none;
-    border: none;
-    font-size: 1.4rem;
-    cursor: pointer;
+    .filter-btn,
+    .sort-btn {
+        width: 100%;
+    }
 }
